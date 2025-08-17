@@ -15,11 +15,3 @@ def driver():
     yield browser
     browser.quit()
 
-
-@pytest.fixture
-def order_page(driver):
-    return OrderPage(driver)
-
-@pytest.fixture
-def home_page(driver):
-    return HomePageScooter(driver)

@@ -10,6 +10,7 @@ from curl import *
 class HomePageScooter(BasePage):
     @allure.step("Кликнуть на элемент аккордиона")
     def click_akkordion_price(self, number):
+        self.wait_for_element(HomePageLocators.accordion_number(number))
         self.click_on_element(HomePageLocators.accordion_number(number))
 
     @allure.step("Скролл до элемента аккордиона")
@@ -40,3 +41,7 @@ class HomePageScooter(BasePage):
     def is_main_page(self):
         current_url = self.get_current_url()
         return current_url.endswith('/') or 'qa-scooter' in current_url
+
+    @allure.step("Проверить что текущая страница - Дзен")
+    def is_dzen_page(self):
+        return self.get_current_url()

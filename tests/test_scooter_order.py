@@ -10,7 +10,9 @@ import data
 class TestScooterOrder:
     @allure.title("Проверка позитивного сценария заказа самоката")
     @pytest.mark.parametrize("test_data", data.DataScooterOrder.test_cases)
-    def test_scooter_order(self, order_page, home_page, test_data):
+    def test_scooter_order(self, driver, test_data):
+
+        order_page= OrderPage(driver)
 
         # 1. Клик по кнопке
         getattr(order_page, f"start_order_from_{test_data['entry_method']}")()
@@ -36,9 +38,14 @@ class TestScooterOrder:
         assert order_page.order_has_been_placed(), "Нет баннера об успешном оформлении"
         order_page.click_button_status()
 
-        # 5. Проверка перехода на главную
+    @allure.title("Проверка перехода на главную")
+    def test_of_going_to_main_page(self, driver):
+        home_page = HomePageScooter(driver)
         home_page.click_scooter_logo()
         assert home_page.is_main_page(), "Не вернулись на главную"
 
-        # 6. Проверка перехода в Дзен
+    @allure.title("Проверка перехода в Дзен")
+    def test_of_going_to_dzen_page(self, driver):
+        home_page = HomePageScooter(driver)
         home_page.check_yandex_redirect()
+        assert home_page.is_dzen_page(), "Текущая страница не Дзен"
